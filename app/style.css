@@ -1,0 +1,235 @@
+/* style.css — NusaData's own design: deep sea-teal and warm sand with a
+   single red accent, flat cards, generous type. No webfonts and no images:
+   the identity is carried by colour, the woven-strip motif in the header
+   (pure CSS gradients) and the charts. */
+
+:root {
+  --ink: #17323b;
+  --ink-soft: #47616c;
+  --faint: #7d929c;
+  --paper: #faf7f1;
+  --card: #ffffff;
+  --line: #e3ddd0;
+  --teal: #0e7c86;
+  --teal-deep: #0a4f5c;
+  --red: #c8402a;
+  --sand: #d9a441;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.55;
+}
+
+/* Header: a dark teal band with a thin woven strip (red/sand/teal threads)
+   along its foot — the site's one decorative motif. */
+.site-head {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--teal-deep);
+  color: #fff;
+  padding: 12px 20px 14px;
+  border-bottom: 5px solid transparent;
+  border-image: repeating-linear-gradient(90deg, var(--red) 0 26px, var(--sand) 26px 52px, var(--teal) 52px 78px) 1;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 9px;
+  color: #fff;
+  text-decoration: none;
+}
+
+.brand-mark {
+  align-self: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, var(--sand) 0 34%, var(--red) 35% 64%, #fff 65%);
+}
+
+.brand-name { font-size: 1.35rem; letter-spacing: 0.2px; }
+.brand-name b { color: var(--sand); font-weight: 700; }
+.brand-tag { color: #bcd6da; font-size: 0.85rem; }
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 8px;
+}
+
+.nav-link {
+  color: #dcebee;
+  text-decoration: none;
+  font-size: 0.95rem;
+  padding: 3px 2px;
+  border-bottom: 2px solid transparent;
+}
+
+.nav-link:hover { color: #fff; }
+.nav-link.active { color: #fff; border-bottom-color: var(--sand); font-weight: 600; }
+
+main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 22px 18px 10px;
+}
+
+h1 { font-size: 2rem; margin: 0 0 8px; line-height: 1.2; }
+h2 { font-size: 1.22rem; margin: 0 0 10px; }
+
+.hero { padding: 14px 2px 4px; }
+.hero-kicker {
+  text-transform: uppercase;
+  letter-spacing: 1.6px;
+  font-size: 0.75rem;
+  color: var(--red);
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+.hero h1 { font-size: 2.6rem; }
+.hero-lede, .panel-lede { color: var(--ink-soft); max-width: 65ch; }
+.page-head { padding: 10px 2px 2px; }
+
+/* Stat cards */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+  gap: 14px;
+  margin: 18px 0 6px;
+}
+
+.stat-card, .panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+}
+
+.stat-label {
+  margin: 0;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 1.1px;
+  color: var(--faint);
+  font-weight: 700;
+}
+
+.stat-value { margin: 4px 0 6px; font-size: 1.9rem; font-weight: 700; color: var(--teal-deep); }
+.stat-unit { font-size: 0.95rem; font-weight: 600; color: var(--ink-soft); }
+.stat-note { margin: 0 0 8px; font-size: 0.92rem; color: var(--ink-soft); }
+.source { margin: 8px 0 0; font-size: 0.8rem; color: var(--faint); }
+
+/* Panels and layout */
+.panel { margin: 16px 0; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.two-col .panel { margin: 0; }
+div.two-col { margin: 16px 0; }
+
+.chart { width: 100%; height: auto; display: block; }
+.chart-tick, .chart-label, .chart-value, .chart-band { font-size: 12.5px; fill: var(--ink-soft); }
+.chart-head { font-size: 13px; font-weight: 700; }
+.chart-last { font-size: 14px; font-weight: 700; }
+.chart-band { font-weight: 600; fill: var(--ink); }
+
+.fact-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 14px;
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--line);
+}
+.fact-row:last-child { border-bottom: none; }
+.fact-row span { color: var(--ink-soft); }
+.fact-row b { text-align: right; }
+.fact-row small { width: 100%; color: var(--faint); font-size: 0.78rem; }
+
+.text-link { color: var(--teal); font-weight: 600; text-decoration: none; }
+.text-link:hover { text-decoration: underline; }
+
+/* Donut + legend */
+.donut-wrap { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.donut { width: 190px; flex: none; }
+.legend { flex: 1; min-width: 190px; }
+.legend-row { display: flex; align-items: center; gap: 8px; padding: 4px 0; font-size: 0.95rem; }
+.legend-row b { margin-left: auto; }
+.legend-dot { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+
+/* Economy metric switcher */
+.metric-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.metric-btn {
+  font: inherit;
+  font-size: 0.92rem;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1.5px solid var(--teal);
+  background: #fff;
+  color: var(--teal-deep);
+  cursor: pointer;
+}
+.metric-btn.active { background: var(--teal); color: #fff; font-weight: 600; }
+
+/* Province explorer */
+.explorer-bar { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 14px; }
+.explorer-bar label { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; color: var(--ink-soft); font-weight: 600; }
+.explorer-bar select {
+  font: inherit;
+  font-size: 1rem;
+  padding: 8px 10px;
+  border: 1.5px solid var(--line);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--ink);
+  min-width: 210px;
+}
+
+.province-card {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  background: #f2f7f7;
+  border: 1px solid #cfe0e1;
+  border-radius: 11px;
+  padding: 14px 16px;
+}
+.province-name { margin: 2px 0 4px; font-size: 1.5rem; font-weight: 700; color: var(--teal-deep); }
+.province-figure { margin: 2px 0 4px; font-size: 1.35rem; font-weight: 700; }
+
+/* Province table */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.94rem; }
+th, td { padding: 7px 9px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+th { cursor: pointer; color: var(--teal-deep); background: #f6f2e9; }
+th:hover { background: #efe7d5; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Footer */
+.site-foot {
+  max-width: 1080px;
+  margin: 8px auto 0;
+  padding: 16px 18px 30px;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+.foot-links a { color: var(--teal); text-decoration: none; }
+
+/* Phone: one column, smaller hero, nav still wraps in the sticky header. */
+@media (max-width: 700px) {
+  .two-col { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 2rem; }
+  h1 { font-size: 1.6rem; }
+  .stat-value { font-size: 1.6rem; }
+  main { padding: 16px 12px 8px; }
+  .brand-tag { display: none; }
+  .donut { width: 150px; }
+}
